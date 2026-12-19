@@ -1,0 +1,19 @@
+# secrets and local state
+.streamlit/secrets.toml
+fraud_history.db
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# large raw and generated data (recreate with python train.py)
+data/creditcard.csv
+data/creditcard_cleaned.csv
+
+# old or backup model files
+models/*.bak
+models/archive/
+
+.DS_Store
