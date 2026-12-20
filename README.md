@@ -5,6 +5,22 @@ A Streamlit application that scores card transactions for fraud risk, explains e
 **Live demo:** https://komalkumari1208-fraud-intelligence-app-h8hh4n.streamlit.app/ (login: `viewer` / `viewer123`)
 
 > **Status:** academic demonstration. It is not a production fraud system. See [Limitations](#limitations).
+>
+> ## Screenshots
+
+<img width="900" alt="Screenshot 1" src="ss%20screenshots/Screenshot%202026-12-19%20124848.png" />
+
+<img width="900" alt="Screenshot 2" src="ss%20screenshots/Screenshot%202026-12-19%20124901.png" />
+
+<img width="900" alt="Screenshot 3" src="ss%20screenshots/Screenshot%202026-12-19%20125008.png" />
+
+<img width="900" alt="Screenshot 4" src="ss%20screenshots/Screenshot%202026-12-19%20125023.png" />
+
+<img width="900" alt="Screenshot 5" src="ss%20screenshots/Screenshot%202026-12-19%20125049.png" />
+
+<img width="900" alt="Screenshot 6" src="ss%20screenshots/Screenshot%202026-12-19%20125109.png" />
+
+<img width="900" alt="Screenshot 7" src="ss%20screenshots/Screenshot%202026-12-19%20125134.png" />
 
 ## What the app does
 
