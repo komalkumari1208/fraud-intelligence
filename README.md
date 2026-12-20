@@ -2,21 +2,9 @@
 
 A Streamlit application that scores card transactions for fraud risk, explains each decision, and helps choose a decision threshold based on business cost. It is built on an XGBoost classifier (compared against Logistic Regression, Random Forest and Gradient Boosting) and the public Kaggle credit card fraud dataset.
 
+**Live demo:** https://komalkumari1208-fraud-intelligence-app-h8hh4n.streamlit.app/ (login: `viewer` / `viewer123`)
+
 > **Status:** academic demonstration. It is not a production fraud system. See [Limitations](#limitations).
-
-## Screenshots
-
-| Overview | Analyze a transaction |
-|---|---|
-| ![Overview](screenshots/overview.png) | ![Analyze transaction](screenshots/analyze.png) |
-
-| Model performance | Cost simulator |
-|---|---|
-| ![Model performance](screenshots/performance.png) | ![Cost simulator](screenshots/cost.png) |
-
-| Batch analysis |
-|---|
-| ![Batch analysis](screenshots/batch.png) |
 
 ## What the app does
 
@@ -26,7 +14,7 @@ A Streamlit application that scores card transactions for fraud risk, explains e
 - **Model performance:** held-out test results, precision-recall curve, confusion matrix, baseline comparison, global SHAP importance and error analysis.
 - **Cost simulator:** prices missed fraud and false alarms, then shows the total cost across thresholds and the cheapest threshold.
 - **Audit history:** every saved prediction, searchable and filterable, with CSV export.
-- **Accounts:** hashed passwords, admin and analyst roles, a login lockout after repeated failures, and an analyst name saved on every audit record.
+- **Accounts:** admin and analyst roles, optional hashed passwords, a login lockout after repeated failures, and an analyst name saved on every audit record.
 
 ## Data
 
@@ -70,66 +58,47 @@ With no model at all, missing every fraud would cost 47,500, so the saved thresh
 ## Project structure
 
 ```
-Fraud_Decision_Engine/
-├── app.py                   Streamlit application
-├── core.py                  Pure logic (risk tiers, costs, validation, passwords) used by the app and tests
-├── train.py                 Cleans data, trains and evaluates models, saves artifacts
-├── make_password_hash.py    Creates a hashed login entry for secrets.toml
-├── make_requirements.py     Writes requirements.txt with exact installed versions
+fraud-intelligence/
+├── app.py              Streamlit application
+├── core.py             Pure logic (risk tiers, costs, validation, passwords)
+├── train.py            Cleans data, trains and evaluates models, saves artifacts
 ├── requirements.txt
-├── tests/test_core.py       Automated tests
 ├── data/
-│   ├── creditcard.csv           raw data (not committed, download from Kaggle)
-│   ├── creditcard_cleaned.csv   created by train.py (not committed)
-│   └── test_set.csv             held-out rows, created by train.py
-├── models/
-│   ├── fraud_model.pkl
-│   ├── threshold.pkl
-│   ├── metrics.json
-│   └── reference.json           small data summary so the app runs without the big CSV
-├── screenshots/
-└── .streamlit/secrets.toml      logins (never committed)
+│   └── test_set.csv    held-out rows, created by train.py
+└── models/
+    ├── fraud_model.pkl
+    ├── threshold.pkl
+    ├── metrics.json
+    └── reference.json  small data summary so the app runs without the large CSV
 ```
+
+The raw Kaggle file (`data/creditcard.csv`) and the cleaned copy are not committed because of their size. Download the raw file from Kaggle to retrain.
 
 ## Run it locally
 
 ```bash
 pip install -r requirements.txt
-python train.py
-python make_password_hash.py
+python train.py          # optional: retrains and rewrites models/ and data/test_set.csv
 python -m streamlit run app.py
 ```
 
-`make_password_hash.py` prints a block to paste into `.streamlit/secrets.toml`:
+Create `.streamlit/secrets.toml` before starting the app:
 
 ```toml
-[users."alice"]
-password_hash = "pbkdf2_sha256$..."
-role = "admin"
+[auth]
+username = "admin"
+password = "choose-a-password"
 
-[users."bob"]
-password_hash = "pbkdf2_sha256$..."
+[users."viewer"]
+password = "choose-another-password"
 role = "analyst"
 ```
 
-Admins can delete audit history. Analysts can analyze and export but not delete. Never commit `secrets.toml`.
-
-## Tests
-
-```bash
-pip install pytest
-python -m pytest -q
-```
-
-The tests cover password hashing and login, risk tiers, precision and recall, cost calculations, upload validation, the reference data summary and the drift check.
+Admins can delete audit history. Analysts can analyze and export but not delete. Passwords can also be stored hashed with `core.hash_password` (use a `password_hash` field instead of `password`). Never commit `secrets.toml`.
 
 ## Deployment (Streamlit Community Cloud)
 
-1. Run `python make_requirements.py` so versions match what trained the model.
-2. Push the project to a GitHub repository. `.gitignore` already excludes secrets and the two large CSVs.
-3. Commit `models/` (including `reference.json`) and `data/test_set.csv`. The app does not need the large CSVs.
-4. On share.streamlit.io choose the repository, set the main file to `app.py`, and paste your `secrets.toml` contents into Advanced settings, Secrets.
-5. Note that the SQLite audit database is reset whenever the cloud app restarts.
+The live demo runs on Streamlit Community Cloud from this repository (main file `app.py`). The logins are set in the app's Secrets settings, not in the repository. The SQLite audit database resets whenever the cloud app restarts.
 
 ## Limitations
 
